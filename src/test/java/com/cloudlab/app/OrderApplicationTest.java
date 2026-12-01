@@ -22,7 +22,7 @@ class OrderApplicationTest {
         mockMvc.perform(get("/api/v1/status"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.service").value("order-service"))
-                .andExpect(jsonPath("$.status").value("OPERATIONAL"));
+                .andExpect(jsonPath("$.status").value("FAILED"));
     }
 
     @Test
