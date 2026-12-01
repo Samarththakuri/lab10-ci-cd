@@ -21,12 +21,13 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: IMAGE_PLACEHOLDER
+          image: order-service:v1
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
           env:
             - name: APP_VERSION
-              value: "VERSION_PLACEHOLDER"
+              value: "v1"
           readinessProbe:
             httpGet:
               path: /healthz
